@@ -12,6 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: docker build -t meme-generator .
         run: docker build -t meme-generator . 2>&1 | tee build.txt
 
@@ -25,7 +29,7 @@ jobs:
 
       - name: Screenshots of the app running in the container
         run: |
-          pip install playwright==1.49.1
+          pip install playwright
           python -m playwright install --with-deps chromium
           python - <<'EOF'
           from playwright.sync_api import sync_playwright
