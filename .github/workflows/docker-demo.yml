@@ -1,0 +1,71 @@
+name: Docker demo (report)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: docker build -t meme-generator .
+        run: docker build -t meme-generator . 2>&1 | tee build.txt
+
+      - name: docker run -p 5000:5000 meme-generator
+        run: |
+          docker run -d -p 5000:5000 meme-generator | tee run.txt
+          sleep 4
+
+      - name: docker ps
+        run: docker ps 2>&1 | tee ps.txt
+
+      - name: Screenshots of the app running in the container
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+          python - <<'EOF'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              pg = b.new_page(viewport={"width": 1100, "height": 760})
+              pg.goto("http://localhost:5000/")
+              pg.set_input_files("input[name=image]", "examples/duck.png")
+              pg.fill("input[name=top_text]", "It works on my machine")
+              pg.fill("input[name=bottom_text]", "So we shipped the machine")
+              pg.screenshot(path="form.png")
+              pg.click("button[type=submit]")
+              pg.wait_for_selector(".result img")
+              pg.set_viewport_size({"width": 1100, "height": 1000})
+              pg.screenshot(path="result.png", full_page=True)
+              b.close()
+          EOF
+
+      - name: docker compose up
+        run: |
+          docker stop $(docker ps -q)
+          docker compose up -d --build 2>&1 | tee compose.txt
+          sleep 3
+          docker compose ps 2>&1 | tee -a compose.txt
+          docker compose logs 2>&1 | tee -a compose.txt
+          docker compose down
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-evidence
+          path: |
+            *.txt
+            *.png
+
+      - name: Save evidence to docs/evidence
+        run: |
+          mkdir -p docs/evidence
+          mv *.txt *.png docs/evidence/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/evidence
+          git commit -m "Add Docker run evidence for report"
+          git push
