@@ -1,0 +1,27 @@
+name: Docker build
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t meme-generator .
+
+      - name: Run container and check it responds
+        run: |
+          docker run -d --name meme-test -p 5000:5000 meme-generator
+          for i in $(seq 1 15); do
+            if curl -fs http://localhost:5000/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs meme-test
+          exit 1
