@@ -1,0 +1,2 @@
+CONTAINER ID   IMAGE            COMMAND           CREATED         STATUS         PORTS                                         NAMES
+abe30f629bd7   meme-generator   "python app.py"   4 seconds ago   Up 4 seconds   0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp   jovial_morse

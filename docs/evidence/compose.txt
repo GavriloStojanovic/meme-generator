@@ -1,0 +1,64 @@
+ Image meme-generator Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 577B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 298B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 96B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 150.08kB done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#6 DONE 0.0s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt .
+#8 CACHED
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:c09df90574876d76441296dd10e77c28885102339f4229fba7d21c6b1c31d8f4 done
+#11 exporting config sha256:082066f7b859e64c8f1cbdfd82f8f88001ac77a450f7816227524306a2e01cfa done
+#11 exporting attestation manifest sha256:4bacfbd9f9b4b5042266a601a6fdd17667f8a8b05dae979efc08d2d6d7596661 done
+#11 exporting manifest list sha256:d6a271e676dc93998f32fce9d3f20820b7b82896ef2dd01fea3f6c68f37680a6 done
+#11 naming to docker.io/library/meme-generator:latest done
+#11 unpacking to docker.io/library/meme-generator:latest 0.0s done
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image meme-generator Built 
+ Network meme-generator_default Creating 
+ Network meme-generator_default Created 
+ Container meme-generator Creating 
+ Container meme-generator Created 
+ Container meme-generator Starting 
+ Container meme-generator Started 
+NAME             IMAGE            COMMAND           SERVICE          CREATED         STATUS         PORTS
+meme-generator   meme-generator   "python app.py"   meme-generator   3 seconds ago   Up 3 seconds   0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp
+meme-generator  |  * Serving Flask app 'app'
+meme-generator  |  * Debug mode: off
+meme-generator  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+meme-generator  |  * Running on all addresses (0.0.0.0)
+meme-generator  |  * Running on http://127.0.0.1:5000
+meme-generator  |  * Running on http://172.18.0.2:5000
+meme-generator  | [33mPress CTRL+C to quit[0m
