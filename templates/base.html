@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <title>Meme Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="banner {% if info.in_docker %}docker{% else %}local{% endif %}">
+    {% if info.in_docker %}
+      🐳 Teče v Docker kontejnerju &middot; container ID / hostname: <code>{{ info.hostname }}</code> &middot; PORT={{ info.port }}
+    {% else %}
+      ⚠ Ne teče v Dockerju (lokalni zagon)
+    {% endif %}
+  </div>
+  <main>
+    <h1>Meme Generator</h1>
+    <p class="sub">Flask + Pillow &middot; Python</p>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

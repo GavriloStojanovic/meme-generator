@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card result">
+    <img src="data:image/png;base64,{{ image_data }}" alt="Generiran meme">
+    <div class="actions">
+      <a class="btn" download="meme.png" href="data:image/png;base64,{{ image_data }}">Prenesi PNG</a>
+      <a class="btn secondary" href="{{ url_for('index') }}">Nov meme</a>
+    </div>
+  </div>
+{% endblock %}
